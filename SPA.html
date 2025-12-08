@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montesanto Bakery | Authentically Italian in Etobicoke</title>
+    <meta name="description" content="Fresh. Friendly. Authentically Italian. Welcome to Montesanto Bakery in Etobicoke.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F0',
+                        espresso: '#2C1A0E', // Darker for better contrast
+                        olive: '#8B9D77',
+                        gold: '#C6A87C',
+                        'gold-light': '#E5CFAB',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(rgba(20, 10, 5, 0.6), rgba(20, 10, 5, 0.4)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                        'menu-pattern': "url('https://www.transparenttextures.com/patterns/paper-fibers.png')",
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'slow-zoom': 'zoom 20s infinite alternate',
+                        'fade-in': 'fadeIn 0.5s ease-in-out forwards',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        zoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Premium Styles */
+        body {
+            overflow-x: hidden;
+        }
+        
+        /* Smooth text rendering */
+        .antialiased {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C6A87C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2C1A0E;
+        }
+        /* Typography refinements */
+        h1, h2, h3, h4 {
+            letter-spacing: -0.02em;
+        }
+        
+        /* Interactive images */
+        .hover-zoom-container {
+            overflow: hidden;
+        }
+        .hover-zoom-img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .group:hover .hover-zoom-img {
+            transform: scale(1.08);
+        }
+        /* Navigation Transition */
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #FAF7F0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        /* Page Transitions */
+        .view-section {
+            width: 100%;
+            min-height: 100vh;
+        }
+        .fade-in-section {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        /* Menu Dotted Leaders */
+        .menu-item-leader {
+            flex-grow: 1;
+            border-bottom: 1px dotted #C6A87C;
+            margin: 0 1rem;
+            position: relative;
+            top: -5px;
+        }
+    </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-gold selection:text-white">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="text-center">
+            <span class="block text-3xl md:text-4xl font-serif font-bold text-espresso mb-2 tracking-widest animate-pulse">Montesanto.</span>
+            <p class="text-gold text-sm uppercase tracking-widest">Est. 1998</p>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 py-6 bg-transparent" id="navbar">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="javascript:route('home')" class="relative z-50 text-2xl md:text-3xl font-serif font-bold text-white tracking-wide transition-colors duration-300" id="logo-text">
+                Montesanto<span class="text-gold">.</span>
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 items-center font-medium text-sm uppercase tracking-widest">
+                <a href="javascript:route('home')" class="nav-link relative text-white hover:text-gold transition-colors nav-item">Home</a>
+                <a href="javascript:route('home', 'about')" class="nav-link relative text-white hover:text-gold transition-colors nav-item">Story</a>
+                <a href="javascript:route('menu')" class="nav-link relative text-white hover:text-gold transition-colors nav-item">Menu</a>
+                <a href="javascript:route('gallery')" class="nav-link relative text-white hover:text-gold transition-colors nav-item">Gallery</a>
+                <a href="javascript:route('home', 'reviews')" class="nav-link relative text-white hover:text-gold transition-colors nav-item">Reviews</a>
+                <a href="javascript:route('contact')" class="px-8 py-3 bg-gold text-espresso font-bold rounded-none hover:bg-white transition-all duration-300 transform hover:-translate-y-1 shadow-lg">Reserve</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none transition-colors duration-300 relative z-50">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-espresso/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-500 flex items-center justify-center">
+            <div class="flex flex-col space-y-8 text-center font-serif text-3xl text-cream">
+                <a href="javascript:route('home')" class="mobile-link hover:text-gold transition-colors">Home</a>
+                <a href="javascript:route('home', 'about')" class="mobile-link hover:text-gold transition-colors">Story</a>
+                <a href="javascript:route('menu')" class="mobile-link hover:text-gold transition-colors">Menu</a>
+                <a href="javascript:route('gallery')" class="mobile-link hover:text-gold transition-colors">Gallery</a>
+                <a href="javascript:route('home', 'reviews')" class="mobile-link hover:text-gold transition-colors">Reviews</a>
+                <a href="javascript:route('contact')" class="mobile-link text-gold font-bold">Visit Us</a>
+            </div>
+        </div>
+    </nav>
+    <!-- MAIN APP CONTAINER -->
+    <main id="app-container">
+        
+        <!-- VIEW: HOME -->
+        <div id="view-home" class="view-section">
+            <!-- Hero Section -->
+            <section id="section-home" class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+                <!-- Animated Background -->
+                <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center animate-slow-zoom z-0"></div>
+                
+                <div class="relative z-10 text-center px-4 max-w-5xl mx-auto" data-aos="fade-up" data-aos-duration="1200">
+                    <div class="inline-block border border-white/30 backdrop-blur-sm px-6 py-2 rounded-full mb-8">
+                        <span class="text-gold-light font-sans text-sm uppercase tracking-[0.2em]">Authentically Italian</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-8 leading-[1.1]">
+                        Where Every Bite <br> <span class="italic text-gold font-light">Feels Like Home</span>
+                    </h1>
+                    <p class="text-cream/80 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                        Etobicoke’s favorite spot for artisanal breads, hand-filled cannoli, and the perfect cappuccino. Baked fresh. Served with love.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                        <a href="javascript:route('menu')" class="px-10 py-4 bg-gold text-espresso font-bold text-sm uppercase tracking-widest hover:bg-white transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.2)]">
+                            View Our Menu
+                        </a>
+                        <a href="javascript:route('contact')" class="group flex items-center gap-3 text-white hover:text-gold transition-colors duration-300">
+                            <span class="text-sm font-bold uppercase tracking-widest border-b border-transparent group-hover:border-gold pb-1 transition-all">Visit The Bakery</span>
+                            <i class="fas fa-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white/50 animate-bounce">
+                    <span class="text-xs uppercase tracking-widest mb-2 block text-center">Scroll</span>
+                    <div class="w-[1px] h-12 bg-white/20 mx-auto"></div>
+                </div>
+            </section>
+            <!-- Marquee Separator -->
+            <div class="bg-espresso text-gold py-4 overflow-hidden border-y border-gold/20 relative z-20">
+                <div class="animate-marquee whitespace-nowrap flex gap-12 items-center font-serif text-xl md:text-2xl italic">
+                    <span>Freshly Baked Daily</span> <i class="fas fa-star text-xs"></i>
+                    <span>Authentic Italian Recipes</span> <i class="fas fa-star text-xs"></i>
+                    <span>Family Owned Since 1998</span> <i class="fas fa-star text-xs"></i>
+                    <span>Locally Sourced Ingredients</span> <i class="fas fa-star text-xs"></i>
+                    <span>Freshly Baked Daily</span> <i class="fas fa-star text-xs"></i>
+                    <span>Authentic Italian Recipes</span> <i class="fas fa-star text-xs"></i>
+                    <span>Family Owned Since 1998</span> <i class="fas fa-star text-xs"></i>
+                    <span>Locally Sourced Ingredients</span> <i class="fas fa-star text-xs"></i>
+                </div>
+            </div>
+            <!-- About Us -->
+            <section id="section-about" class="py-24 md:py-32 bg-cream relative overflow-hidden">
+                <!-- Decorative background elements -->
+                <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-olive/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+                
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+                        <!-- Image Composition -->
+                        <div class="w-full lg:w-1/2 relative" data-aos="fade-right">
+                            <div class="relative z-10">
+                        <img src="./Assets/images/seedream-4-high-res-fal_a_generate_a_quality_i.jpeg" alt="Baker kneading dough" class="w-[85%] rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.2)] border-8 border-cream grayscale-[20%] contrast-125">
+                        </div>
+                            <!-- Floating overlay image -->
+                            <div class="absolute -bottom-12 -right-4 w-[55%] z-20" data-aos="fade-up" data-aos-delay="200">
+                                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Detail of flour" class="rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.2)] border-8 border-cream">
+                            </div>
+                            <!-- Badge -->
+                            <div class="absolute top-30 -right-10 bg-espresso text-gold w-32 h-32 rounded-full flex flex-col items-center justify-center z-30 shadow-xl animate-[spin_10s_linear_infinite]">
+                                <svg viewBox="0 0 100 100" width="100" height="100">
+                                    <defs>
+                                        <path id="circle" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                                    </defs>
+                                    <text font-size="11.5" fill="currentColor">
+                                        <textPath xlink:href="#circle">
+                                            ESTABLISHED • 1998 • ETOBICOKE •
+                                        </textPath>
+                                    </text>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Text Content -->
+                        <div class="w-full lg:w-1/2" data-aos="fade-left">
+                            <span class="text-olive font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Our Heritage</span>
+                            <h2 class="text-5xl md:text-6xl font-serif font-bold text-espresso mb-8 leading-tight">
+                                Tradition Baked in <br><span class="italic text-gold">Every Loaf</span>
+                            </h2>
+                            <div class="space-y-6 text-gray-600 font-light text-lg leading-relaxed">
+                                <p>
+                                    At Montesanto Bakery, we believe that baking is an act of love. Family-owned and proudly serving the Etobicoke community, we wake up before the sun to ensure our breads are warm and our pastries are fresh when you walk through our doors.
+                                </p>
+                                <p>
+                                    From our nonna’s secret cannoli recipe to our signature sourdough, we blend authentic Italian heritage with the finest local ingredients. We aren't just a bakery; we're your neighbors.
+                                </p>
+                            </div>
+                            
+                            <div class="mt-10 p-8 bg-white border-l-2 border-gold shadow-sm">
+                                <blockquote class="italic text-2xl text-espresso font-serif leading-normal">
+                                    “Life is short — eat the cake, share the smile.”
+                                </blockquote>
+                                <cite class="block mt-4 text-sm uppercase tracking-widest text-olive not-italic font-bold">— The Montesanto Family</cite>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Menu Highlights -->
+            <section id="section-menu-highlights" class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
+                        <div class="max-w-2xl">
+                            <span class="text-olive font-bold uppercase tracking-[0.2em] text-xs mb-4 block">From The Oven</span>
+                            <h2 class="text-5xl font-serif font-bold text-espresso">Bakery Highlights</h2>
+                        </div>
+                        <a href="javascript:route('menu')" class="hidden md:inline-block text-espresso border-b border-espresso pb-1 hover:text-gold hover:border-gold transition-colors uppercase tracking-widest text-sm font-bold mt-6 md:mt-0">View Full Menu</a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 h-auto md:h-[600px]">
+                        <!-- Large Feature Item -->
+                        <div class="group md:col-span-2 md:row-span-2 relative overflow-hidden cursor-pointer" data-aos="fade-up">
+                            <div class="absolute inset-0 bg-espresso/20 group-hover:bg-espresso/10 transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Cannoli" class="w-full h-full object-cover hover-zoom-img">
+                            <div class="absolute bottom-0 left-0 p-8 z-20">
+                                <div class="bg-white/90 backdrop-blur-md p-6 max-w-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                    <h3 class="text-3xl font-serif font-bold text-espresso mb-2">Sicilian Cannoli</h3>
+                                    <p class="text-gray-600 mb-4">Crisp shells, sweet ricotta, pistachios. The classic taste of Sicily.</p>
+                                    <span class="text-gold font-bold">$4.50 / ea</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Side Item 1 -->
+                        <div class="group relative overflow-hidden cursor-pointer h-[300px] md:h-auto" data-aos="fade-up" data-aos-delay="100">
+                            <div class="absolute inset-0 bg-espresso/20 group-hover:bg-espresso/10 transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Croissants" class="w-full h-full object-cover hover-zoom-img">
+                            <div class="absolute bottom-6 left-6 z-20">
+                                <div class="bg-white/90 backdrop-blur-md px-5 py-3 shadow-lg">
+                                    <h3 class="text-xl font-serif font-bold text-espresso">Butter Croissants</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Side Item 2 -->
+                        <div class="group relative overflow-hidden cursor-pointer h-[300px] md:h-auto" data-aos="fade-up" data-aos-delay="200">
+                            <div class="absolute inset-0 bg-espresso/20 group-hover:bg-espresso/10 transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Donuts" class="w-full h-full object-cover hover-zoom-img">
+                            <div class="absolute bottom-6 left-6 z-20">
+                                <div class="bg-white/90 backdrop-blur-md px-5 py-3 shadow-lg">
+                                    <h3 class="text-xl font-serif font-bold text-espresso">Signature Donuts</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile View Full Menu Link -->
+                    <div class="mt-8 text-center md:hidden">
+                        <a href="javascript:route('menu')" class="inline-block text-espresso border-b border-espresso pb-1 uppercase tracking-widest text-sm font-bold">View Full Menu</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Reviews Section -->
+            <section id="section-reviews" class="py-24 bg-espresso text-cream relative">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full blur-3xl translate-x-1/3 -translate-y-1/2"></div>
+                
+                <div class="container mx-auto px-6 relative z-10">
+                    <div class="text-center mb-20" data-aos="fade-up">
+                        <div class="inline-flex items-center gap-3 border border-gold/30 px-6 py-2 rounded-full mb-6">
+                            <div class="flex text-gold text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span class="font-bold text-white tracking-wide">4.7 / 5.0</span>
+                            <span class="text-white/50 text-sm border-l border-white/20 pl-3">471 Reviews</span>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-serif font-bold text-white">Loved by Locals</h2>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Review Card 1 -->
+                        <div class="bg-white/5 p-10 rounded-sm border border-white/10 hover:border-gold/50 transition-colors duration-300" data-aos="fade-up" data-aos-delay="0">
+                            <i class="fas fa-quote-left text-4xl text-gold/20 mb-6"></i>
+                            <p class="text-cream/90 italic mb-8 text-lg leading-relaxed">"Best cannoli and cappuccino in the city. The ricotta filling is perfectly sweet and the shell is always crisp. Reminds me of Rome!"</p>
+                            <div class="flex items-center gap-4">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="w-12 h-12 rounded-full border-2 border-gold grayscale">
+                                <div>
+                                    <h5 class="font-bold text-white font-serif">Sarah Jenkins</h5>
+                                    <p class="text-xs text-gold uppercase tracking-widest">Local Resident</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review Card 2 -->
+                        <div class="bg-white/5 p-10 rounded-sm border border-white/10 hover:border-gold/50 transition-colors duration-300" data-aos="fade-up" data-aos-delay="100">
+                            <i class="fas fa-quote-left text-4xl text-gold/20 mb-6"></i>
+                            <p class="text-cream/90 italic mb-8 text-lg leading-relaxed">"Warm service and amazing cakes — my go-to bakery for every birthday and special occasion. The staff treats you like family."</p>
+                            <div class="flex items-center gap-4">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-12 h-12 rounded-full border-2 border-gold grayscale">
+                                <div>
+                                    <h5 class="font-bold text-white font-serif">Marco Rossi</h5>
+                                    <p class="text-xs text-gold uppercase tracking-widest">Long-time Customer</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review Card 3 -->
+                        <div class="bg-white/5 p-10 rounded-sm border border-white/10 hover:border-gold/50 transition-colors duration-300" data-aos="fade-up" data-aos-delay="200">
+                            <i class="fas fa-quote-left text-4xl text-gold/20 mb-6"></i>
+                            <p class="text-cream/90 italic mb-8 text-lg leading-relaxed">"I come here every Sunday for fresh sourdough. It’s simply the best in Etobicoke. The smell alone is worth the trip!"</p>
+                            <div class="flex items-center gap-4">
+                                <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="User" class="w-12 h-12 rounded-full border-2 border-gold grayscale">
+                                <div>
+                                    <h5 class="font-bold text-white font-serif">David Chen</h5>
+                                    <p class="text-xs text-gold uppercase tracking-widest">Foodie</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Catering Call to Action -->
+            <section class="py-24 relative bg-cream overflow-hidden">
+                <div class="container mx-auto px-6 relative z-10">
+                    <div class="bg-olive rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                        <div class="w-full md:w-1/2 p-12 md:p-20 flex flex-col justify-center text-white">
+                            <i class="fas fa-birthday-cake text-4xl text-white/80 mb-6"></i>
+                            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">Planning a Celebration?</h2>
+                            <p class="text-white/90 text-lg mb-10 leading-relaxed">From towering wedding cakes to office catering platters, we bring the taste of Italy to your special events.</p>
+                            <a href="javascript:route('contact')" class="inline-block px-8 py-4 bg-white text-olive font-bold rounded-sm hover:bg-espresso hover:text-gold transition-colors text-center w-max shadow-lg">
+                                Get a Custom Cake Quote
+                            </a>
+                        </div>
+                        <div class="w-full md:w-1/2 relative h-[400px] md:h-auto">
+                            <img src="https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cake" class="absolute inset-0 w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Contact Teaser on Home -->
+            <section id="section-contact-teaser" class="py-24 bg-white">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-5xl font-serif font-bold text-espresso mb-8">Come Say Ciao</h2>
+                    <p class="text-gray-600 mb-10 text-lg max-w-xl mx-auto">Stop by for a morning espresso or pick up treats for the weekend. We can't wait to welcome you.</p>
+                    <a href="javascript:route('contact')" class="px-10 py-4 bg-espresso text-gold font-bold text-sm uppercase tracking-widest hover:bg-gold hover:text-espresso transition-all duration-300">
+                        Get Directions & Hours
+                    </a>
+                </div>
+            </section>
+        </div>
+        <!-- VIEW: MENU (FULL PAGE) -->
+        <div id="view-menu" class="view-section hidden pt-24 bg-cream bg-menu-pattern">
+            <div class="container mx-auto px-6 py-16">
+                <div class="text-center mb-16 fade-in-section">
+                    <span class="text-olive font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Authentic & Fresh</span>
+                    <h2 class="text-5xl md:text-6xl font-serif font-bold text-espresso mb-4">Our Menu</h2>
+                    <div class="w-24 h-1 bg-gold mx-auto"></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-16 max-w-5xl mx-auto">
+                    <!-- Morning Pastries -->
+                    <div class="bg-white p-10 shadow-lg rounded-sm">
+                        <h3 class="text-3xl font-serif font-bold text-espresso mb-8 flex items-center">
+                            <i class="fas fa-sun text-gold mr-3 text-xl"></i> Morning Pastries
+                        </h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Butter Croissant</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$3.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Pain au Chocolat</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$4.25</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Almond Croissant</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$4.75</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Fruit Danish</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$4.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Cornetto (Italian Croissant)</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$3.75</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Artisan Breads -->
+                    <div class="bg-white p-10 shadow-lg rounded-sm">
+                        <h3 class="text-3xl font-serif font-bold text-espresso mb-8 flex items-center">
+                            <i class="fas fa-bread-slice text-gold mr-3 text-xl"></i> Artisan Breads
+                        </h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Classic Sourdough</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$7.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Olive Focaccia</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$6.00</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Ciabatta Loaf</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$5.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">French Baguette</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$4.00</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Multigrain Loaf</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$6.50</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Dolci & Cakes -->
+                    <div class="bg-white p-10 shadow-lg rounded-sm">
+                        <h3 class="text-3xl font-serif font-bold text-espresso mb-8 flex items-center">
+                            <i class="fas fa-cookie text-gold mr-3 text-xl"></i> Dolci & Sweets
+                        </h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Sicilian Cannoli</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$4.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Lobster Tail (Sfogliatella)</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$5.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Tiramisu Slice</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$7.00</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Signature Donuts</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$3.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Lemon Ricotta Cookie</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$2.00</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Espresso Bar -->
+                    <div class="bg-white p-10 shadow-lg rounded-sm border border-gold/20 relative overflow-hidden">
+                         <div class="absolute top-0 right-0 w-24 h-24 bg-gold/10 rounded-full blur-xl translate-x-1/2 -translate-y-1/2"></div>
+                        <h3 class="text-3xl font-serif font-bold text-espresso mb-8 flex items-center">
+                            <i class="fas fa-mug-hot text-gold mr-3 text-xl"></i> Espresso Bar
+                        </h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Espresso</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$3.00</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Cappuccino</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$4.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Caffè Latte</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$4.75</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Americano</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$3.50</span>
+                            </li>
+                            <li class="flex items-end text-espresso">
+                                <span class="font-bold text-lg">Hot Chocolate</span>
+                                <div class="menu-item-leader"></div>
+                                <span class="font-serif text-lg">$4.00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-16">
+                    <p class="text-gray-500 italic mb-6">* Please note that prices and availability are subject to change.</p>
+                    <a href="javascript:route('contact')" class="px-8 py-3 border-2 border-espresso text-espresso font-bold hover:bg-espresso hover:text-gold transition-all">Order for Pickup</a>
+                </div>
+            </div>
+        </div>
+        <!-- VIEW: GALLERY (FULL PAGE) -->
+        <div id="view-gallery" class="view-section hidden pt-24 bg-white">
+            <div class="container mx-auto px-6 py-16">
+                <div class="text-center mb-16 fade-in-section">
+                    <span class="text-olive font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Visual Feast</span>
+                    <h2 class="text-5xl md:text-6xl font-serif font-bold text-espresso mb-4">Gallery</h2>
+                    <p class="text-gray-600 max-w-xl mx-auto">A glimpse into our kitchen and our creations.</p>
+                </div>
+                <div class="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
+                    <!-- Image 1 -->
+                    <div class="relative group overflow-hidden rounded-sm break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bread" class="w-full h-auto hover-zoom-img transform transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <span class="text-white font-serif text-xl">Rustic Loaves</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 2 -->
+                    <div class="relative group overflow-hidden rounded-sm break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cupcakes" class="w-full h-auto hover-zoom-img transform transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <span class="text-white font-serif text-xl">Sweet Treats</span>
+                        </div>
+                    </div>
+                    <!-- Image 3 -->
+                    <div class="relative group overflow-hidden rounded-sm break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Donuts" class="w-full h-auto hover-zoom-img transform transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <span class="text-white font-serif text-xl">Glazed Donuts</span>
+                        </div>
+                    </div>
+                    <!-- Image 4 -->
+                    <div class="relative group overflow-hidden rounded-sm break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1514432324607-b09a638428d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coffee" class="w-full h-auto hover-zoom-img transform transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <span class="text-white font-serif text-xl">Latte Art</span>
+                        </div>
+                    </div>
+                    <!-- Image 5 -->
+                    <div class="relative group overflow-hidden rounded-sm break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa991b519544?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Baker" class="w-full h-auto hover-zoom-img transform transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <span class="text-white font-serif text-xl">Freshly Baked</span>
+                        </div>
+                    </div>
+                    <!-- Image 6 -->
+                    <div class="relative group overflow-hidden rounded-sm break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1488477304112-4944851de03d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pastry" class="w-full h-auto hover-zoom-img transform transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <span class="text-white font-serif text-xl">Fruit Tarts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- VIEW: CONTACT (FULL PAGE) -->
+        <div id="view-contact" class="view-section hidden pt-24 bg-cream">
+            <div class="container mx-auto px-6 py-16">
+                <div class="flex flex-col lg:flex-row gap-16">
+                    <!-- Contact Info -->
+                    <div class="w-full lg:w-1/3 fade-in-section">
+                        <span class="text-olive font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Visit Us</span>
+                        <h2 class="text-5xl font-serif font-bold text-espresso mb-8">Come Say Ciao</h2>
+                        <p class="text-gray-600 mb-10 leading-relaxed text-lg">
+                            Stop by for a morning espresso or pick up treats for the weekend. We can't wait to welcome you to the Montesanto family.
+                        </p>
+                        
+                        <div class="space-y-8">
+                            <div class="flex gap-5 group">
+                                <div class="w-12 h-12 bg-white shadow-sm flex items-center justify-center text-espresso rounded-full group-hover:bg-gold transition-colors shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-espresso text-lg font-serif">Location</h5>
+                                    <p class="text-gray-500">123 Bakery Lane, Etobicoke<br>Ontario, M8X 1A1</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-5 group">
+                                <div class="w-12 h-12 bg-white shadow-sm flex items-center justify-center text-espresso rounded-full group-hover:bg-gold transition-colors shrink-0">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-espresso text-lg font-serif">Hours</h5>
+                                    <p class="text-gray-500">Mon-Fri: 7:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-500">Sat-Sun: 8:00 AM - 5:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-5 group">
+                                <div class="w-12 h-12 bg-white shadow-sm flex items-center justify-center text-espresso rounded-full group-hover:bg-gold transition-colors shrink-0">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-espresso text-lg font-serif">Contact</h5>
+                                    <p class="text-gray-500">(416) 555-0199</p>
+                                    <p class="text-gray-500">hello@montesantobakery.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Map & Form -->
+                    <div class="w-full lg:w-2/3 fade-in-section" style="animation-delay: 0.2s">
+                        <!-- Form -->
+                        <div class="bg-white p-8 md:p-10 rounded-sm shadow-xl mb-10 border-t-4 border-gold">
+                            <h3 class="text-2xl font-serif font-bold text-espresso mb-6">Send a Message / Pre-order Inquiry</h3>
+                            <form class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Name</label>
+                                        <input type="text" class="w-full bg-cream border-0 p-4 text-espresso focus:ring-2 focus:ring-gold transition-all" placeholder="Your Name">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Email</label>
+                                        <input type="email" class="w-full bg-cream border-0 p-4 text-espresso focus:ring-2 focus:ring-gold transition-all" placeholder="email@example.com">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Message</label>
+                                    <textarea class="w-full bg-cream border-0 p-4 text-espresso focus:ring-2 focus:ring-gold transition-all h-32" placeholder="How can we help you?"></textarea>
+                                </div>
+                                <button type="submit" class="bg-espresso text-gold px-8 py-4 font-bold uppercase tracking-widest hover:bg-gold hover:text-espresso transition-colors w-full md:w-auto">Send Message</button>
+                            </form>
+                        </div>
+                        <!-- Map -->
+                        <div class="h-[400px] rounded-sm overflow-hidden shadow-lg relative">
+                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46177.23279178426!2d-79.57639012889508!3d43.64876593800783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b3647038b769d%3A0x773710c3266f128!2sEtobicoke%2C%20Toronto%2C%20ON!5e0!3m2!1sen!2sca!4v1684620000000!5m2!1sen!2sca" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="grayscale hover:grayscale-0 transition-all duration-700"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-espresso text-cream pt-20 pb-10 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="javascript:route('home')" class="text-3xl font-serif font-bold text-white mb-6 block">Montesanto<span class="text-gold">.</span></a>
+                    <p class="text-cream/60 text-sm leading-relaxed mb-6">
+                        Crafting authentic Italian experiences through bread, pastry, and community since 1998.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold hover:text-espresso transition-all duration-300"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold hover:text-espresso transition-all duration-300"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs mb-6">Explore</h4>
+                    <ul class="space-y-3 text-cream/70 text-sm">
+                        <li><a href="javascript:route('home')" class="hover:text-gold transition-colors inline-block transform hover:translate-x-1 duration-300">Home</a></li>
+                        <li><a href="javascript:route('menu')" class="hover:text-gold transition-colors inline-block transform hover:translate-x-1 duration-300">Our Menu</a></li>
+                        <li><a href="javascript:route('home', 'about')" class="hover:text-gold transition-colors inline-block transform hover:translate-x-1 duration-300">Our Story</a></li>
+                        <li><a href="javascript:route('gallery')" class="hover:text-gold transition-colors inline-block transform hover:translate-x-1 duration-300">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs mb-6">Services</h4>
+                    <ul class="space-y-3 text-cream/70 text-sm">
+                        <li><a href="javascript:route('contact')" class="hover:text-gold transition-colors inline-block transform hover:translate-x-1 duration-300">Event Catering</a></li>
+                        <li><a href="javascript:route('contact')" class="hover:text-gold transition-colors inline-block transform hover:translate-x-1 duration-300">Wedding Cakes</a></li>
+                        <li><a href="javascript:route('contact')" class="hover:text-gold transition-colors inline-block transform hover:translate-x-1 duration-300">Wholesale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs mb-6">Newsletter</h4>
+                    <p class="text-cream/60 text-sm mb-4">Join our list for seasonal specials and exclusive offers.</p>
+                    <form class="flex flex-col gap-2">
+                        <input type="email" placeholder="Email Address" class="bg-white/5 border border-white/10 px-4 py-3 text-sm w-full focus:outline-none focus:border-gold text-white placeholder-white/30 transition-colors">
+                        <button type="submit" class="bg-gold text-espresso px-4 py-3 hover:bg-white transition-colors font-bold text-sm uppercase tracking-widest">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-cream/30 uppercase tracking-widest">
+                <p>&copy; 2023 Montesanto Bakery. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Remove Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 800);
+        });
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 1000,
+            easing: 'ease-out-cubic',
+        });
+        // Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                menu.classList.remove('translate-x-full');
+                btn.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                menu.classList.add('translate-x-full');
+                btn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+        btn.addEventListener('click', toggleMenu);
+        // Smart Navbar Logic
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const navItems = document.querySelectorAll('.nav-item');
+        function updateNavbar() {
+            if (window.scrollY > 50) {
+                // Scrolled Down State
+                navbar.classList.add('bg-cream/95', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                navbar.classList.remove('bg-transparent', 'py-6');
+                
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-espresso');
+                btn.classList.remove('text-white');
+                btn.classList.add('text-espresso');
+                
+                navItems.forEach(item => {
+                    item.classList.remove('text-white');
+                    item.classList.add('text-espresso');
+                });
+            } else {
+                // Top State (Only if on Home view)
+                if (!document.getElementById('view-home').classList.contains('hidden')) {
+                    navbar.classList.remove('bg-cream/95', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                    navbar.classList.add('bg-transparent', 'py-6');
+                    
+                    logoText.classList.add('text-white');
+                    logoText.classList.remove('text-espresso');
+                    btn.classList.add('text-white');
+                    btn.classList.remove('text-espresso');
+                    
+                    navItems.forEach(item => {
+                        item.classList.add('text-white');
+                        item.classList.remove('text-espresso');
+                    });
+                } else {
+                    // On other pages, always keep the "Scrolled" style but remove transparency if at top
+                    navbar.classList.add('bg-cream', 'py-3', 'shadow-sm');
+                    navbar.classList.remove('bg-transparent', 'py-6');
+                    
+                    logoText.classList.remove('text-white');
+                    logoText.classList.add('text-espresso');
+                    btn.classList.remove('text-white');
+                    btn.classList.add('text-espresso');
+                    
+                    navItems.forEach(item => {
+                        item.classList.remove('text-white');
+                        item.classList.add('text-espresso');
+                    });
+                }
+            }
+        }
+        window.addEventListener('scroll', updateNavbar);
+        // ROUTER LOGIC
+        function route(viewId, sectionId) {
+            // 1. Hide all views
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('fade-in-section');
+            });
+            // 2. Show target view
+            const targetView = document.getElementById('view-' + viewId);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                targetView.classList.add('fade-in-section');
+            }
+            // 3. Handle Navbar styling based on view
+            if (viewId === 'home') {
+                // Allow transparent navbar on home
+                updateNavbar();
+            } else {
+                // Force solid navbar on inner pages
+                navbar.classList.add('bg-cream', 'shadow-sm', 'py-3');
+                navbar.classList.remove('bg-transparent', 'py-6');
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-espresso');
+                btn.classList.remove('text-white');
+                btn.classList.add('text-espresso');
+                navItems.forEach(item => {
+                    item.classList.remove('text-white');
+                    item.classList.add('text-espresso');
+                });
+            }
+            // 4. Scroll behavior
+            if (sectionId) {
+                const section = document.getElementById('section-' + sectionId);
+                if (section) {
+                    setTimeout(() => section.scrollIntoView({ behavior: 'smooth' }), 100);
+                }
+            } else {
+                window.scrollTo(0, 0);
+            }
+            // 5. Close mobile menu
+            if (isMenuOpen) toggleMenu();
+        }
+    </script>
+</body>
+</html>
